@@ -1,3 +1,27 @@
+-- function gen_italic_rules() then 
+--   local italic_keys = {
+--     -- Python
+--     "keyword.repeat.python",
+--   }
+--
+--   italic_rules = {}
+--   for idx, key in ipairs(italic_keys) do
+--     italic_rules[key] = {italic = true}
+--   end
+--
+--   return italic_rules
+-- end
+--
+-- function gen_init() then
+--   local init = {}
+--   local italic_rules = gen_italic_rules()
+--   for k, v in ipairs(italic_rules) do
+--     init[k] = v
+--   end
+--
+--   return init
+-- end
+
 ---@type LazySpec
 return {
   "AstroNvim/astroui",
@@ -7,6 +31,7 @@ return {
     highlights = {
       init = { -- this table overrides highlights in all themes
         Comment = {italic = true},
+        Keyword = {italic = true},
         ["@comment"] = {italic = true},
         ["@comment.lua"] = {italic = true},
         ["@comment.python"] = {italic = true},
@@ -17,6 +42,13 @@ return {
         ["@keyword.function"] = {italic = true},
         ["@keyword.import"] = {italic = true},
         ["@keyword.export"] = {italic = true},
+        ["@keyword.coroutine"] = {italic = true},
+        ["@keyword.return"] = {italic = true}, 
+
+        -- python
+        ["@keyword.coroutine.python"] = {italic = true},
+        ["@keyword.repeat.python"] = {italic = true},
+        ["@keyword.operator.python"] = {italic = true}
       },
       catppuccin = { -- a table of overrides/changes when applying the catppuccin theme
         -- Normal = { bg = "#000000" },
